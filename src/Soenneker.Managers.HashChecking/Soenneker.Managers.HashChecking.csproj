@@ -45,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Hashing.Blake3" Version="11.0.230" />
+        <PackageReference Include="Soenneker.Hashing.Blake3" Version="11.0.232" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
