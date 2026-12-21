@@ -96,9 +96,9 @@ public sealed class HashCheckingManager : IHashCheckingManager
     {
         string root = Path.GetFullPath(rootDirectory);
         string candidate = Path.GetFullPath(relativePath, root);
-        string rootPrefix = Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar;
-
-        if (!candidate.StartsWith(rootPrefix, System.StringComparison.OrdinalIgnoreCase))
+        ReadOnlySpan<char> prefix = Path.TrimEndingDirectorySeparator(root.AsSpan());
+        if (candidate.Length <= prefix.Length || candidate[prefix.Length] != Path.DirectorySeparatorChar ||
+            !candidate.AsSpan().StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
             throw new System.InvalidOperationException("Hash file must be located within the Git directory.");
 
         return candidate;
