@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Soenneker.Hashing.Blake3.Registrars;
+using Soenneker.Hashing.Blake3.Files.Registrars;
 using Soenneker.Managers.HashChecking.Abstract;
 
 namespace Soenneker.Managers.HashChecking.Registrars;
@@ -17,7 +17,7 @@ public static class HashCheckingManagerRegistrar
     /// <returns>The same service collection, so additional registrations can be chained.</returns>
     public static IServiceCollection AddHashCheckingManagerAsSingleton(this IServiceCollection services)
     {
-        services.AddBlake3UtilAsSingleton().TryAddSingleton<IHashCheckingManager, HashCheckingManager>();
+        services.AddBlake3FileUtilAsSingleton().TryAddSingleton<IHashCheckingManager, HashCheckingManager>();
 
         return services;
     }
@@ -29,7 +29,7 @@ public static class HashCheckingManagerRegistrar
     /// <returns>The same service collection, so additional registrations can be chained.</returns>
     public static IServiceCollection AddHashCheckingManagerAsScoped(this IServiceCollection services)
     {
-        services.AddBlake3UtilAsScoped().TryAddScoped<IHashCheckingManager, HashCheckingManager>();
+        services.AddBlake3FileUtilAsScoped().TryAddScoped<IHashCheckingManager, HashCheckingManager>();
 
         return services;
     }
